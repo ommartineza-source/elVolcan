@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gas El Volcán | Catálogo de Productos</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">            
+            <img src="imagenes/logo.png" class="imagen-logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Catálogo</a></li>
+            </ul>
+        </nav>
+
+        <!-- Bloque de Login / Cuenta (Estilo e-commerce con SVG) -->
+            <a href="login.html" class="acceso-cuenta" id="userMenuTrigger">
+                <svg class="icono-usuario" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                <div class="texto-cuenta">
+                    <span class="saludo" id="userGreeting">Hola,</span>
+                    <span class="accion" id="userAction">Inicia sesión</span>
+                </div>
+            </a>
+
+    </header>
+
+    <main>
+        <section class="catalogo-header">
+            <h2>Nuestros Cilindros de Gas</h2>
+            <p>Selecciona el formato ideal para tu hogar o negocio con despacho directo en Chillán y comunas aledañas.</p>
+        </section>
+
+        <section class="grilla-productos">
+            <!-- Producto 1 -->
+            <article class="tarjeta-producto">
+                <img src="imagenes/cilindro-gas-normal-5-kg-1.jpg" alt="Cilindro de Gas 5 kg">
+                <h3>Cilindro de Gas 5 kg</h3>
+                <p class="descripcion-corta">Ideal para cocinillas, camping o consumos menores de alta movilidad.</p>
+                <p class="precio">$10.500</p>
+                <a href="producto.html" class="btn-producto">Ver Detalle</a>
+            </article>
+
+            <!-- Producto 2 -->
+            <article class="tarjeta-producto">
+                <img src="imagenes/cilindro-gas-normal-11-kg.jpg" alt="Cilindro de Gas 11 kg">
+                <h3>Cilindro de Gas 11 kg</h3>
+                <p class="descripcion-corta">Formato tradicional para cocinas de uso diario en departamentos y casas.</p>
+                <p class="precio">$17.500</p>
+                <a href="producto.html" class="btn-producto">Ver Detalle</a>
+            </article>
+
+            <!-- Producto 3 -->
+            <article class="tarjeta-producto">
+                <img src="imagenes/cilindro-gas-normal-15-kg.jpg" alt="Cilindro de Gas 15 kg">
+                <h3>Cilindro de Gas 15 kg</h3>
+                <p class="descripcion-corta">Máxima duración para calefacción integral, calefones y alto consumo.</p>
+                <p class="precio">$23.000</p>
+                <a href="producto.html" class="btn-producto">Ver Detalle</a>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Distribuidora de Gas El Volcán - Chillán, Ñuble.</p>
+    </footer>
+    <script src="js/authme.js"></script>
+
+</body>
+</html>

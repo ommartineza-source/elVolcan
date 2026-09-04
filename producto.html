@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gas El Volcán | Cilindro de Gas 15 Kg</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">            
+            <h1>Gas El Volcán</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Catálogo</a></li>
+            </ul>
+        </nav>
+
+        <!-- Bloque de Login / Cuenta -->
+        <a href="login.html" class="acceso-cuenta" id="userMenuTrigger">
+            <svg class="icono-usuario" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <div class="texto-cuenta">
+                <span class="saludo" id="userGreeting">Hola,</span>
+                <span class="accion" id="userAction">Inicia sesión</span>
+            </div>
+        </a>
+    </header>
+
+    <main>
+        <!-- Navegación para regresar al catálogo -->
+        <div class="navegacion-volver">
+            <a href="productos.html" class="btn-volver">← Volver al Catálogo</a>
+        </div>
+
+        <!-- Detalle del Producto -->
+        <section class="detalle-producto-container">
+            <div class="galeria-producto">
+                <img src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=600&q=80" alt="Cilindro de Gas 15 Kg" class="imagen-principal">
+            </div>
+
+            <div class="info-producto">
+                <h2>Cilindro de Gas Licuado 15 Kg</h2>
+                <p class="precio">$27.900</p>
+                
+                <div class="descripcion">
+                    <h3>Descripción detallada</h3>
+                    <p>El formato de 15 Kg es la solución ideal para el consumo del hogar: calefacción de grandes espacios, cocina y agua caliente en calefón. Garantizamos el sello de seguridad y carga completa en cada cilindro entregado.</p>
+                </div>
+
+                <div class="especificaciones">
+                    <h3>Información adicional</h3>
+                    <ul>
+                        <li><strong>Contenido:</strong> Gas Licuado de Petróleo (GLP)</li>
+                        <li><strong>Peso total aproximado:</strong> 31 Kg (Envase + Carga)</li>
+                        <li><strong>Tipo de válvula:</strong> Estándar de acople rápido</li>
+                        <li><strong>Despacho:</strong> Chillán y sectores aledaños (Menos de 45 minutos)</li>
+                    </ul>
+                </div>
+
+                <div class="acciones-compra">
+                    <button class="btn-ingresar btn-agregar-carro" id="btnAgregarCarro">🛒 Añadir al Carro</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Comentarios (Interacción JS) -->
+        <section class="seccion-comentarios">
+            <h3>Opiniones y Comentarios de Clientes</h3>
+
+            <!-- Formulario para agregar un nuevo comentario -->
+            <form id="formComentario" class="form-comentario">
+                <div class="campo-grupo">
+                    <label for="autor">Tu Nombre</label>
+                    <input type="text" id="autor" placeholder="Ej: Maria González" required>
+                </div>
+                <div class="campo-grupo">
+                    <label for="textoComentario">Escribe tu comentario</label>
+                    <textarea id="textoComentario" rows="3" placeholder="¿Qué te pareció el servicio o el producto?" required></textarea>
+                </div>
+                <button type="submit" class="btn-ingresar">Publicar Comentario</button>
+            </form>
+
+            <!-- Lista donde se mostrarán los comentarios dinámicamente -->
+            <div id="listaComentarios" class="lista-comentarios">
+                <!-- JavaScript insertará aquí el mensaje de "no hay comentarios" o los comentarios agregados -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Distribuidora de Gas El Volcán - Chillán, Ñuble.</p>
+    </footer>
+
+    <!-- Lógica de JavaScript para los Comentarios -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const formComentario = document.getElementById('formComentario');
+            const listaComentarios = document.getElementById('listaComentarios');
+            const btnAgregarCarro = document.getElementById('btnAgregarCarro');
+
+            // Arreglo para almacenar los comentarios
+            let comentarios = [];
+
+            // Función para renderizar/dibujar los comentarios en pantalla
+            function renderizarComentarios() {
+                listaComentarios.innerHTML = '';
+
+                if (comentarios.length === 0) {
+                    listaComentarios.innerHTML = '<p class="sin-comentarios">No hay comentarios aún. ¡Sé el primero en opinar!</p>';
+                    return;
+                }
+
+                comentarios.forEach((item) => {
+                    const card = document.createElement('div');
+                    card.classList.add('tarjeta-comentario');
+                    card.innerHTML = `
+                        <div class="comentario-header">
+                            <strong>${item.nombre}</strong>
+                            <span class="comentario-fecha">${item.fecha}</span>
+                        </div>
+                        <p class="comentario-texto">${item.mensaje}</p>
+                    `;
+                    listaComentarios.appendChild(card);
+                });
+            }
+
+            // Manejador del envío del formulario
+            formComentario.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const nombre = document.getElementById('autor').value.trim();
+                const mensaje = document.getElementById('textoComentario').value.trim();
+
+                if (nombre && mensaje) {
+                    const nuevoComentario = {
+                        nombre: nombre,
+                        mensaje: mensaje,
+                        fecha: new Date().toLocaleDateString('es-CL')
+                    };
+
+                    comentarios.unshift(nuevoComentario); // Agrega al inicio de la lista
+                    renderizarComentarios();
+
+                    // Limpia el formulario
+                    formComentario.reset();
+                }
+            });
+
+            // Feedback dinámico para el botón de compra
+            btnAgregarCarro.addEventListener('click', () => {
+                btnAgregarCarro.textContent = '✔ ¡Añadido al Carro!';
+                btnAgregarCarro.style.backgroundColor = '#1b4d1f';
+                setTimeout(() => {
+                    btnAgregarCarro.textContent = '🛒 Añadir al Carro';
+                    btnAgregarCarro.style.backgroundColor = 'var(--color-primario)';
+                }, 2000);
+            });
+
+            // Renderizado inicial al cargar la página
+            renderizarComentarios();
+        });
+    
+    </script>
+    <script src="js/authme.js"></script>
+</body>
+</html>
