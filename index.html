@@ -1,81 +1,13 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gas El Volcán | Inicio</title>
-    <!-- Aquí es donde se conecta el HTML con el archivo de arriba -->
-    <link rel="stylesheet" href="css/estilos.css">
-</head>
-<body>
-
-    <header>
-        <div class="logo">            
-            <img src="imagenes/logo-header.png" alt="Gas El Volcán" class="imagen-logo">
-        </div>
-        <nav>
-            <ul>
-                <li><a href="index.html" aria-current="page">Inicio</a></li>
-                <li><a href="productos.html">Catálogo</a></li>
-            </ul>
-        </nav>
-
-        <!-- Bloque de Login / Cuenta (Estilo e-commerce con SVG) -->
-            <a href="login.html" class="acceso-cuenta" id="userMenuTrigger">
-                <svg class="icono-usuario" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-                <div class="texto-cuenta">
-                    <span class="saludo" id="userGreeting">Hola,</span>
-                    <span class="accion" id="userAction">Inicia sesión</span>
-                </div>
-            </a>
-
-    </header>
-
-    <main>
-        <section class="hero">
-            <div class="hero-contenido">
-                <span class="eyebrow">Chillán · Región de Ñuble</span>
-                <h1>La energía de<br>tu hogar, <span>siempre cerca.</span></h1>
-                <p>Gas licuado a domicilio, con la calidez y confianza de quienes te acompañan desde 1998.</p>
-                <a href="productos.html" class="btn">Explorar cilindros <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="hero-visual">
-                <img src="imagenes/chillan_gas.jpg" alt="Paisaje de la región de Ñuble" class="imagen-paisaje">
-                <div class="hero-ubicacion"><strong>De nuestra tierra a tu hogar.</strong><span>Reparto en Chillán y sectores aledaños</span></div>
-            </div>
-        </section>
-        <div class="beneficios">
-            <div class="beneficio"><span class="beneficio-icono" aria-hidden="true">↗</span><div><strong>Hasta tu puerta</strong><p>Despacho local a domicilio</p></div></div>
-            <div class="beneficio"><span class="beneficio-icono" aria-hidden="true">✓</span><div><strong>El formato que necesitas</strong><p>Cilindros de 5, 11 y 15 kg</p></div></div>
-            <div class="beneficio"><span class="beneficio-icono" aria-hidden="true">98</span><div><strong>Una historia de confianza</strong><p>Junto a las familias desde 1998</p></div></div>
-        </div>
-
-        <section class="presentacion">
-            <article class="detalle-empresa">
-                <span class="eyebrow">Somos Gas El Volcán</span>
-                <h2>Calidez que nos une.</h2>
-                <p>En Distribuidora de Gas El Volcán abastecemos a la comuna de Chillán y sectores aledaños con formatos de 5kg, 11kg y 15kg. Nuestro compromiso es mantener tu hogar siempre calefaccionado y con energía.</p>
-            </article>
-
-            <article class="video-seccion">
-                <span class="eyebrow">Cerca de ti</span>
-                <h2>Conoce nuestro reparto.</h2>
-                <!-- Video local reproductor de HTML5 -->
-                <video controls preload="metadata">
-                    <source src="videos/gas.mp4" type="video/mp4">
-                    Tu navegador no soporta la reproducción de videos HTML5.
-                </video>
-            </article>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Distribuidora de Gas El Volcán - Chillán, Ñuble.</p>
-    </footer>
-    <script src="js/authme.js"></script>
-
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/imagenes/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gas El Volcán</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
